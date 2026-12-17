@@ -2,7 +2,6 @@
 
 *Data Made Easy.* Aplikasi web statis untuk menghitung statistika dasar (statistika deskriptif,
 distribusi frekuensi, korelasi Pearson) beserta grafik, interpretasi bahasa sederhana, riwayat
-perhitungan, dan ekspor PDF. Dibuat untuk Proyek Akhir Pemrograman Website
 (HTML5, CSS3, dan Vanilla JavaScript — tanpa framework JS maupun framework CSS).
 
 ## Struktur Direktori
