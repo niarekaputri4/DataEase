@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalkulator korelasi Pearson dengan scatter plot dan interpretasi arah serta kekuatan hubungan.">
+  <title>Korelasi Pearson — DataEase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="korelasi">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="DataEase — kembali ke Beranda">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">DataEase</span>
+          <span class="brand-tagline">Data Made Easy</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="navigasi-utama" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Beranda</a></li>
+          <li><a class="nav-link" href="deskriptif.html">Deskriptif</a></li>
+          <li><a class="nav-link" href="frekuensi.html">Frekuensi</a></li>
+          <li><a class="nav-link" href="korelasi.html" aria-current="page">Korelasi</a></li>
+          <li><a class="nav-link" href="riwayat.html">Riwayat</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="tombol-tema" aria-pressed="false" aria-label="Beralih ke tema gelap">
+          <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" id="tombol-nav" aria-expanded="false" aria-controls="navigasi-utama" aria-label="Buka menu navigasi">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Kalkulator Korelasi Pearson</h1>
+          <p>Analisis arah dan kekuatan hubungan linear antara Variabel X dan Variabel Y (-1 hingga +1) beserta diagram pencar.</p>
+        </div>
+        <span class="badge">Bivariat (X, Y)</span>
+      </div>
+      <div class="workspace">
+        <section class="card panel panel-sticky" aria-labelledby="judul-input">
+          <div class="result-head result-head-flush">
+            <h2 id="judul-input">Pasangan Data X &amp; Y</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-tambah"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>Tambah Baris</span></button>
+          </div>
+          <form id="form-kalkulator" class="panel" novalidate>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th scope="col" class="num">No</th><th scope="col">Variabel X</th><th scope="col">Variabel Y</th><th scope="col">Aksi</th></tr></thead>
+                <tbody id="baris-data"></tbody>
+              </table>
+            </div>
+            <p class="field-hint">Minimal 2 pasangan data dengan nilai X dan Y yang bervariasi (tidak konstan). Baris yang kosong diabaikan.</p>
+            <p class="alert" id="pesan-error" role="alert" hidden></p>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary"><span class="material-symbols-outlined" aria-hidden="true">calculate</span><span>Hitung Korelasi</span></button>
+              <button type="button" class="btn btn-outline" id="btn-reset">Reset</button>
+              <button type="button" class="btn btn-outline" id="btn-contoh">Isi Contoh Data</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results-wrap" aria-live="polite" aria-label="Hasil perhitungan">
+          <div class="empty-state" id="hasil-kosong">
+            <span class="material-symbols-outlined" aria-hidden="true">insights</span>
+            <h2>Belum Ada Hasil</h2>
+            <p>Isi data pada formulir lalu tekan tombol hitung. Hasil, grafik, dan interpretasi akan tampil di sini.</p>
+          </div>
+          <div class="results" id="hasil" hidden>
+            <div class="metrics">
+              <div class="metric"><span class="metric-label">Koefisien Pearson (r)</span><span class="metric-value" id="m-r"></span></div>
+              <div class="metric"><span class="metric-label">Arah Hubungan</span><span class="metric-value metric-value-sm" id="m-arah"></span></div>
+              <div class="metric"><span class="metric-label">Kekuatan Hubungan</span><span class="metric-value metric-value-sm" id="m-kekuatan"></span></div>
+            </div>
+            <article class="card">
+              <div class="result-head result-head-flush">
+                <h2 id="judul-ringkasan">Ringkasan Pasangan</h2>
+                <div class="btn-row no-print">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-simpan"><span class="material-symbols-outlined" aria-hidden="true">bookmark_add</span><span>Simpan ke Riwayat</span></button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ekspor"><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span><span>Ekspor PDF</span></button>
+              </div>
+              </div>
+            </article>
+            <article class="card chart">
+              <h3>Diagram Pencar (Scatter Plot X vs Y)</h3>
+              <svg id="grafik" viewBox="0 0 560 210" role="img" aria-label="Scatter plot pasangan data X dan Y dengan garis tren"></svg>
+              <p class="note">Garis putus-putus adalah garis tren linear (regresi) dari data.</p>
+            </article>
+            <article class="card interpretation">
+              <h3>Interpretasi Hasil</h3>
+              <p id="interpretasi"></p>
+              <p class="note"><strong>Catatan penting:</strong> korelasi yang kuat tidak selalu menunjukkan hubungan sebab-akibat antara kedua variabel.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section class="card guide" aria-labelledby="judul-panduan">
+        <h2 id="judul-panduan">Panduan Penggunaan &amp; Rumus Pearson</h2>
+        <p>Isi pasangan nilai X dan Y pada tiap baris (tombol Tambah Baris untuk menambah observasi), lalu tekan Hitung Korelasi. Jumlah observasi X dan Y harus sama.</p>
+        <ul>
+          <li>Koefisien: <code>r = Σ(x − x̄)(y − ȳ) / √[Σ(x − x̄)² · Σ(y − ȳ)²]</code></li>
+          <li>Nilai r berada pada rentang −1 sampai +1. Semakin dekat ke ±1, hubungan linear semakin kuat.</li>
+          <li>Kekuatan: &lt;0,2 sangat lemah • 0,2–0,4 lemah • 0,4–0,6 sedang • 0,6–0,8 kuat • ≥0,8 sangat kuat.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DataEase — Statistical Calculation Assistant ("Data Made Easy")</p>
+      <p>Proyek Akhir Pemrograman Website • HTML5, CSS3 &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
